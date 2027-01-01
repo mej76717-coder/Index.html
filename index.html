@@ -280,6 +280,8 @@
     .step p { margin: 0; color: var(--muted); font-size: .8rem; }
     footer { border-top: 1px solid rgb(255 255 255 / 7%); color: var(--muted); font-size: .78rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding-block: 22px; }
+    .footer-inner a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-inner a:hover { color: var(--text); }
     .dialog {
       width: min(520px, calc(100% - 26px));
       max-height: min(90vh, 760px);
@@ -447,7 +449,10 @@
   </main>
 
   <footer id="about">
-    <div class="wrap footer-inner"><span>رادیاب املاک · جست‌وجوی ساده‌تر برای خانهٔ بهتر</span><span>آگهی‌های این نسخه نمونه هستند.</span></div>
+    <div class="wrap footer-inner">
+      <span>رادیاب املاک · جست‌وجوی ساده‌تر برای خانهٔ بهتر · آگهی‌های این نسخه نمونه هستند.</span>
+      <a href="#privacy" id="open-privacy">حریم خصوصی / Privacy</a>
+    </div>
   </footer>
 
   <dialog class="dialog" id="add-dialog" aria-labelledby="add-title">
@@ -478,6 +483,30 @@
   <dialog class="dialog" id="details-dialog" aria-labelledby="details-title">
     <div class="dialog-inner" id="details-content"></div>
   </dialog>
+  <dialog class="dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading">
+        <h2 id="privacy-title">حریم خصوصی | Privacy</h2>
+        <button class="close-button" type="button" data-close-privacy aria-label="بستن">×</button>
+      </div>
+      <section lang="fa" dir="rtl">
+        <h3>فارسی</h3>
+        <p class="detail-info">این نسخهٔ نمایشی حساب کاربری، تبلیغات، ابزار تحلیل یا ردیاب شخص ثالث ندارد و کوکی تبلیغاتی استفاده نمی‌کند.</p>
+        <p class="detail-info">آگهی‌هایی که خودتان ثبت می‌کنید و فهرست نشان‌شده‌ها فقط در فضای ذخیره‌سازی محلی همین مرورگر می‌مانند؛ این صفحه آن‌ها را به سرور نمی‌فرستد. برای حذفشان از دکمهٔ زیر استفاده کنید یا داده‌های سایت را از تنظیمات مرورگر پاک کنید.</p>
+        <p class="detail-info">میزبان وب ممکن است داده‌های فنی معمول درخواست، مانند نشانی IP، را طبق خط‌مشی خودش در گزارش‌های سرور پردازش کند. اطلاعات حساس وارد نکنید و روی دستگاه مشترک محتاط باشید.</p>
+      </section>
+      <section lang="en" dir="ltr">
+        <h3>English</h3>
+        <p class="detail-info">This demo has no accounts, ads, analytics, third-party trackers, or advertising cookies.</p>
+        <p class="detail-info">Listings you add and your favorites stay in this browser’s local storage; this page does not send them to an app server. Use the button below or your browser settings to remove them.</p>
+        <p class="detail-info">The web host may process routine request data, such as IP addresses, in server logs under its own policy. Avoid entering sensitive information and take care on shared devices.</p>
+      </section>
+      <div class="dialog-actions">
+        <button class="button button-primary" type="button" id="clear-local-data">حذف داده‌های ذخیره‌شده</button>
+        <button class="button button-quiet" type="button" data-close-privacy>بستن</button>
+      </div>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -497,6 +526,7 @@
     const sortInput = document.querySelector("#sort-order");
     const addDialog = document.querySelector("#add-dialog");
     const detailsDialog = document.querySelector("#details-dialog");
+    const privacyDialog = document.querySelector("#privacy-dialog");
     const toast = document.querySelector("#toast");
     let activeFilter = "all";
     let listings = [...seedListings];
@@ -677,6 +707,24 @@
 
     document.querySelectorAll("[data-open-add]").forEach((button) => button.addEventListener("click", () => addDialog.showModal()));
     document.querySelectorAll("[data-close-add]").forEach((button) => button.addEventListener("click", () => addDialog.close()));
+    document.querySelector("#open-privacy").addEventListener("click", (event) => {
+      event.preventDefault();
+      privacyDialog.showModal();
+    });
+    document.querySelectorAll("[data-close-privacy]").forEach((button) => button.addEventListener("click", () => privacyDialog.close()));
+    document.querySelector("#clear-local-data").addEventListener("click", () => {
+      try {
+        localStorage.removeItem("radyab-state");
+      } catch {
+        showToast("حذف داده‌های مرورگر ممکن نشد؛ آن‌ها را از تنظیمات مرورگر پاک کنید.", true);
+        return;
+      }
+      listings = [...seedListings];
+      favorites.clear();
+      render();
+      privacyDialog.close();
+      showToast("داده‌های ذخیره‌شده از این مرورگر پاک شدند.");
+    });
 
     document.querySelector("#add-form").addEventListener("submit", (event) => {
       event.preventDefault();
