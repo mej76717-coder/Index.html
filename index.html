@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="رادیاب املاک؛ جست‌وجو و مدیریت هوشمند آگهی‌های خرید و اجاره ملک">
+  <link rel="icon" href="data:,">
+  <title>رادیاب املاک | خانه‌ای برای آینده</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #11130f;
+      --surface: #191c17;
+      --surface-raised: #20241e;
+      --line: #30362d;
+      --gold: #d7b56d;
+      --gold-bright: #f0d99c;
+      --text: #f4f1e9;
+      --muted: #a7aa9e;
+      --green: #9ebd9b;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 4%, rgb(91 78 47 / 16%), transparent 34rem),
+        var(--page);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      border-bottom: 1px solid rgb(255 255 255 / 7%);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgb(215 181 109 / 55%);
+      border-radius: 14px;
+      color: var(--gold-bright);
+      background: linear-gradient(145deg, #343022, #1d2019);
+    }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name { font-size: 1.05rem; }
+    .brand-name small { display: block; color: var(--muted); font-size: .68rem; font-weight: 400; }
+    .nav { display: flex; align-items: center; gap: 30px; color: #c9c9bf; font-size: .9rem; }
+    .nav a:hover { color: var(--gold-bright); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button svg { width: 18px; height: 18px; }
+    .button-primary { background: var(--gold); color: #211d13; font-weight: 700; }
+    .button-primary:hover { background: var(--gold-bright); }
+    .button-quiet { border-color: var(--line); background: var(--surface); }
+    .button-quiet:hover { border-color: var(--gold); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+      align-items: center;
+      gap: 42px;
+      padding-block: 70px 54px;
+    }
+    .eyebrow { color: var(--gold); font-size: .8rem; letter-spacing: .04em; }
+    h1 { max-width: 680px; margin: 12px 0 15px; font-size: clamp(2.1rem, 5vw, 3.65rem); line-height: 1.35; }
+    h1 span { color: var(--gold-bright); }
+    .hero-copy { max-width: 620px; margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .hero-note {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid rgb(215 181 109 / 20%);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgb(215 181 109 / 10%), rgb(255 255 255 / 2%));
+    }
+    .hero-note::after {
+      position: absolute;
+      inset: auto -35px -80px auto;
+      width: 200px;
+      height: 200px;
+      border: 1px solid rgb(215 181 109 / 18%);
+      border-radius: 50%;
+      content: "";
+    }
+    .note-icon { color: var(--gold); font-size: 1.35rem; }
+    .hero-note strong { display: block; margin-top: 6px; font-size: 1.06rem; }
+    .hero-note p { max-width: 350px; margin: 6px 0 0; color: var(--muted); font-size: .86rem; }
+    .search-panel {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr auto;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgb(25 28 23 / 92%);
+      box-shadow: 0 16px 50px rgb(0 0 0 / 18%);
+    }
+    .field { display: grid; gap: 5px; }
+    .field label { color: var(--muted); font-size: .73rem; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 43px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      outline: none;
+      background: var(--surface-raised);
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .search-panel .button { align-self: end; min-height: 50px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-block: 20px 70px;
+    }
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border: 1px solid rgb(255 255 255 / 6%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 2%);
+    }
+    .stat-mark {
+      display: grid;
+      flex: 0 0 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: rgb(215 181 109 / 11%);
+      color: var(--gold);
+    }
+    .stat-mark svg { width: 19px; height: 19px; }
+    .stat strong { display: block; font-size: 1.05rem; }
+    .stat small { color: var(--muted); font-size: .76rem; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 { margin: 0; font-size: 1.55rem; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: .85rem; }
+    .listing-tools { display: flex; align-items: center; gap: 10px; }
+    .filter-tabs { display: flex; gap: 7px; }
+    .filter-tab {
+      min-height: 39px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-tab[aria-pressed="true"] { border-color: var(--gold); background: rgb(215 181 109 / 10%); color: var(--gold-bright); }
+    .sort-select {
+      min-height: 39px;
+      padding-inline: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .property-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .property-card:hover { transform: translateY(-3px); border-color: #6b6046; }
+    .property-art {
+      position: relative;
+      display: grid;
+      height: 190px;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #6e6c58, #333d37 55%, #202924);
+    }
+    .property-art::before {
+      position: absolute;
+      inset: 20% 20% -12% 20%;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 48% 48% 0 0;
+      background: linear-gradient(160deg, rgb(248 222 162 / 23%), rgb(12 17 15 / 55%));
+      content: "";
+      transform: perspective(160px) rotateX(5deg);
+    }
+    .property-art::after {
+      position: absolute;
+      inset: 42% 33% 0;
+      border: 1px solid rgb(255 255 255 / 19%);
+      background: repeating-linear-gradient(90deg, transparent 0 23px, rgb(255 255 255 / 12%) 24px 25px), linear-gradient(180deg, #bba97a88, #252b25);
+      content: "";
+    }
+    .art-2 { background: linear-gradient(135deg, #8b7964, #43524b 55%, #232b25); }
+    .art-3 { background: linear-gradient(135deg, #797d69, #45483c 55%, #262c27); }
+    .art-4 { background: linear-gradient(135deg, #887e6b, #424844 55%, #222b28); }
+    .art-5 { background: linear-gradient(135deg, #747b70, #3b4b47 55%, #252b26); }
+    .art-6 { background: linear-gradient(135deg, #89755d, #4a5143 55%, #282d25); }
+    .art-tag {
+      position: absolute;
+      z-index: 1;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 20px;
+      background: rgb(18 21 17 / 78%);
+      color: var(--gold-bright);
+      font-size: .72rem;
+    }
+    .favorite-button {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      left: 10px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 50%;
+      background: rgb(18 21 17 / 78%);
+      color: #fff;
+      cursor: pointer;
+    }
+    .favorite-button[aria-pressed="true"] { color: #f08a82; }
+    .favorite-button svg { width: 19px; height: 19px; }
+    .card-body { padding: 15px 16px 16px; }
+    .card-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .75rem; }
+    .card-body h3 { margin: 7px 0 3px; font-size: 1.03rem; }
+    .location { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: .78rem; }
+    .location svg { width: 15px; height: 15px; color: var(--gold); }
+    .property-specs { display: flex; gap: 13px; margin-top: 15px; padding-block: 11px; border-block: 1px solid rgb(255 255 255 / 7%); color: #c6c7bd; font-size: .76rem; }
+    .property-specs span { display: inline-flex; align-items: center; gap: 5px; }
+    .property-specs svg { width: 16px; height: 16px; color: var(--gold); }
+    .price-row { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: 13px; }
+    .price-label { color: var(--muted); font-size: .69rem; }
+    .price { color: var(--gold-bright); font-size: .95rem; font-weight: 700; }
+    .price small { color: var(--muted); font-size: .68rem; font-weight: 400; }
+    .details-button { min-height: 36px; padding-inline: 11px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: #ded9ca; font-size: .75rem; cursor: pointer; }
+    .details-button:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .empty-state { grid-column: 1 / -1; padding: 55px 20px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--text); }
+    .how-it-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-block: 76px; }
+    .step { padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: rgb(255 255 255 / 2%); }
+    .step-number { color: var(--gold); font-size: .78rem; }
+    .step h3 { margin: 8px 0 5px; font-size: .98rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .8rem; }
+    footer { border-top: 1px solid rgb(255 255 255 / 7%); color: var(--muted); font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding-block: 22px; }
+    .dialog {
+      width: min(520px, calc(100% - 26px));
+      max-height: min(90vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 25px 100px rgb(0 0 0 / 60%);
+    }
+    .dialog::backdrop { background: rgb(0 0 0 / 68%); backdrop-filter: blur(4px); }
+    .dialog-inner { padding: 22px; }
+    .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .dialog-heading h2 { margin: 0; font-size: 1.2rem; }
+    .close-button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-grid .field-full { grid-column: 1 / -1; }
+    .dialog-actions { display: flex; justify-content: flex-start; gap: 9px; margin-top: 18px; }
+    .detail-info { color: var(--muted); font-size: .9rem; }
+    .detail-price { margin-block: 15px; color: var(--gold-bright); font-size: 1.15rem; font-weight: 700; }
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 50%;
+      bottom: 22px;
+      max-width: min(520px, calc(100% - 28px));
+      padding: 11px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #242820;
+      color: var(--text);
+      box-shadow: 0 8px 25px rgb(0 0 0 / 30%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(50%, 12px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(50%, 0); }
+    .toast.is-error { border-color: #a35b52; }
+    @media (max-width: 900px) {
+      .hero { gap: 24px; }
+      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav { gap: 17px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, 480px); }
+      .topbar { min-height: 70px; }
+      .nav { display: none; }
+      .topbar > .button { min-height: 40px; padding-inline: 11px; font-size: .78rem; }
+      .hero { grid-template-columns: 1fr; padding-block: 43px 28px; }
+      .hero-note { display: none; }
+      .hero-copy { font-size: .9rem; }
+      .search-panel { grid-template-columns: 1fr 1fr; }
+      .search-panel .field:first-child { grid-column: 1 / -1; }
+      .search-panel .button { grid-column: 1 / -1; }
+      .stats { gap: 7px; margin-bottom: 48px; }
+      .stat { display: block; padding: 10px; text-align: center; }
+      .stat-mark { display: none; }
+      .stat strong { font-size: .92rem; }
+      .stat small { font-size: .68rem; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .listing-tools { width: 100%; flex-wrap: wrap; }
+      .filter-tabs { overflow-x: auto; }
+      .filter-tab { flex: 0 0 auto; padding-inline: 10px; font-size: .76rem; }
+      .sort-select { margin-inline-start: auto; }
+      .listing-grid { grid-template-columns: 1fr; }
+      .property-art { height: 205px; }
+      .how-it-works { grid-template-columns: 1fr; gap: 10px; margin-block: 55px; }
+      .footer-inner { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="رادیاب املاک، صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/><path d="M8 10h.01M16 10h.01"/></svg>
+      </span>
+      <span class="brand-name">رادیاب املاک<small>انتخاب هوشمند، زندگی آرام</small></span>
+    </a>
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a href="#listings">آگهی‌ها</a>
+      <a href="#how-it-works">راهنما</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+    <button class="button button-primary" type="button" data-open-add>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      ثبت آگهی
+    </button>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">خانهٔ بعدی‌ات را ساده‌تر پیدا کن</div>
+        <h1 id="hero-title">یک قدم نزدیک‌تر به <span>خانهٔ دلخواهت</span></h1>
+        <p class="hero-copy">میان آگهی‌های خرید و اجاره بگرد، گزینه‌های محبوبت را نشان کن و با دیدی روشن‌تر تصمیم بگیر.</p>
+      </div>
+      <aside class="hero-note">
+        <div class="note-icon" aria-hidden="true">✦</div>
+        <strong>جست‌وجوی بدون دردسر</strong>
+        <p>با فیلتر شهر و نوع معامله، زودتر به گزینه‌ای که دنبالش هستی برس.</p>
+      </aside>
+    </section>
+
+    <section class="wrap" aria-label="جست‌وجوی ملک">
+      <form class="search-panel" id="search-form">
+        <div class="field">
+          <label for="search-query">شهر یا نام محله</label>
+          <input id="search-query" type="search" placeholder="مثلاً تهران، نیاوران..." autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="search-type">نوع معامله</label>
+          <select id="search-type">
+            <option value="all">همه آگهی‌ها</option>
+            <option value="sale">خرید</option>
+            <option value="rent">اجاره</option>
+          </select>
+        </div>
+        <button class="button button-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          جست‌وجو
+        </button>
+      </form>
+    </section>
+
+    <section class="wrap stats" aria-label="خلاصه آگهی‌ها">
+      <div class="stat"><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10H4V10M9 20v-7h6v7"/></svg></span><div><strong id="total-count">۰</strong><small>آگهی در دسترس</small></div></div>
+      <div class="stat"><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6"/></svg></span><div><strong id="sale-count">۰</strong><small>ملک برای خرید</small></div></div>
+      <div class="stat"><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg></span><div><strong id="rent-count">۰</strong><small>ملک برای اجاره</small></div></div>
+    </section>
+
+    <section class="wrap" id="listings" aria-labelledby="listings-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="listings-title">آگهی‌های منتخب</h2>
+          <p id="results-caption">خانه‌ای که با سبک زندگی‌ات جور باشد، همین‌جاست.</p>
+        </div>
+        <div class="listing-tools">
+          <div class="filter-tabs" role="group" aria-label="فیلتر آگهی‌ها">
+            <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">همه</button>
+            <button class="filter-tab" type="button" data-filter="sale" aria-pressed="false">خرید</button>
+            <button class="filter-tab" type="button" data-filter="rent" aria-pressed="false">اجاره</button>
+            <button class="filter-tab" type="button" data-filter="favorites" aria-pressed="false">نشان‌شده‌ها</button>
+          </div>
+          <select class="sort-select" id="sort-order" aria-label="مرتب‌سازی">
+            <option value="newest">جدیدترین</option>
+            <option value="price-low">ارزان‌ترین</option>
+            <option value="price-high">گران‌ترین</option>
+          </select>
+        </div>
+      </div>
+      <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap how-it-works" id="how-it-works" aria-label="چطور از رادیاب استفاده کنیم">
+      <article class="step"><span class="step-number">قدم ۰۱</span><h3>جست‌وجو کن</h3><p>شهر یا محله را وارد کن و آگهی‌های خرید و اجاره را ببین.</p></article>
+      <article class="step"><span class="step-number">قدم ۰۲</span><h3>مقایسه کن</h3><p>متراژ، تعداد اتاق و هزینه را کنار هم بررسی کن.</p></article>
+      <article class="step"><span class="step-number">قدم ۰۳</span><h3>انتخابت را ثبت کن</h3><p>آگهی‌های دلخواهت را نشان کن تا بعداً راحت‌تر پیدایشان کنی.</p></article>
+    </section>
+  </main>
+
+  <footer id="about">
+    <div class="wrap footer-inner"><span>رادیاب املاک · جست‌وجوی ساده‌تر برای خانهٔ بهتر</span><span>آگهی‌های این نسخه نمونه هستند.</span></div>
+  </footer>
+
+  <dialog class="dialog" id="add-dialog" aria-labelledby="add-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading">
+        <h2 id="add-title">ثبت آگهی جدید</h2>
+        <button class="close-button" type="button" data-close-add aria-label="بستن">×</button>
+      </div>
+      <form id="add-form">
+        <div class="form-grid">
+          <div class="field field-full"><label for="property-title">عنوان آگهی</label><input id="property-title" name="title" required maxlength="70" placeholder="مثلاً آپارتمان نورگیر نزدیک پارک"></div>
+          <div class="field"><label for="property-city">شهر و محله</label><input id="property-city" name="location" required maxlength="60" placeholder="تهران، ونک"></div>
+          <div class="field"><label for="property-kind">نوع ملک</label><select id="property-kind" name="kind"><option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option><option>تجاری</option></select></div>
+          <div class="field"><label for="property-deal">نوع معامله</label><select id="property-deal" name="deal"><option value="sale">فروش</option><option value="rent">اجاره</option></select></div>
+          <div class="field"><label for="property-price">قیمت (تومان)</label><input id="property-price" name="price" type="number" min="1" step="1000000" required placeholder="مثلاً 8500000000"></div>
+          <div class="field"><label for="property-area">متراژ</label><input id="property-area" name="area" type="number" min="1" max="100000" required placeholder="مثلاً 120"></div>
+          <div class="field"><label for="property-rooms">تعداد اتاق</label><input id="property-rooms" name="rooms" type="number" min="0" max="20" value="2" required></div>
+          <div class="field field-full"><label for="property-deposit">ودیعه (فقط برای اجاره، تومان)</label><input id="property-deposit" name="deposit" type="number" min="0" step="1000000" placeholder="در صورت نداشتن ودیعه خالی بگذارید"></div>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-primary" type="submit">افزودن آگهی</button>
+          <button class="button button-quiet" type="button" data-close-add>انصراف</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-inner" id="details-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const seedListings = [
+      { id: "sample-1", title: "آپارتمان دلباز با تراس سبز", location: "تهران، نیاوران", kind: "آپارتمان", deal: "sale", price: 12800000000, area: 148, rooms: 3, deposit: 0, art: 1 },
+      { id: "sample-2", title: "خانه‌ای آرام در محله‌ای قدیمی", location: "اصفهان، جلفا", kind: "خانه ویلایی", deal: "rent", price: 28000000, area: 175, rooms: 3, deposit: 500000000, art: 2 },
+      { id: "sample-3", title: "واحد نورگیر نزدیک پارک", location: "شیراز، معالی‌آباد", kind: "آپارتمان", deal: "sale", price: 7450000000, area: 112, rooms: 2, deposit: 0, art: 3 },
+      { id: "sample-4", title: "آپارتمان مدرن با چشم‌انداز شهر", location: "تهران، سعادت‌آباد", kind: "آپارتمان", deal: "rent", price: 42000000, area: 135, rooms: 3, deposit: 800000000, art: 4 },
+      { id: "sample-5", title: "خانه نقلی با حیاط اختصاصی", location: "رشت، گلسار", kind: "خانه ویلایی", deal: "sale", price: 5900000000, area: 160, rooms: 2, deposit: 0, art: 5 },
+      { id: "sample-6", title: "واحد خوش‌نقشه نزدیک مرکز شهر", location: "مشهد، احمدآباد", kind: "آپارتمان", deal: "rent", price: 19000000, area: 98, rooms: 2, deposit: 350000000, art: 6 }
+    ];
+
+    const faNumber = new Intl.NumberFormat("fa-IR");
+    const grid = document.querySelector("#listing-grid");
+    const queryInput = document.querySelector("#search-query");
+    const typeInput = document.querySelector("#search-type");
+    const sortInput = document.querySelector("#sort-order");
+    const addDialog = document.querySelector("#add-dialog");
+    const detailsDialog = document.querySelector("#details-dialog");
+    const toast = document.querySelector("#toast");
+    let activeFilter = "all";
+    let listings = [...seedListings];
+    let favorites = new Set();
+    let toastTimer;
+
+    function showToast(message, isError = false) {
+      toast.textContent = message;
+      toast.classList.toggle("is-error", isError);
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 3200);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("radyab-state") || "null");
+        if (!saved) return;
+        if (Array.isArray(saved.listings)) {
+          const validListings = saved.listings.filter((item) =>
+            item && typeof item.id === "string" && typeof item.title === "string" &&
+            typeof item.location === "string" && (item.deal === "sale" || item.deal === "rent") &&
+            Number.isFinite(item.price) && Number.isFinite(item.area) && Number.isFinite(item.rooms)
+          );
+          listings = [...validListings, ...seedListings];
+        }
+        if (Array.isArray(saved.favorites)) favorites = new Set(saved.favorites.filter((id) => typeof id === "string"));
+      } catch {
+        showToast("اطلاعات ذخیره‌شده خوانده نشد؛ صفحه با آگهی‌های نمونه باز شد.", true);
+      }
+    }
+
+    function saveState() {
+      try {
+        const customListings = listings.filter((item) => !item.id.startsWith("sample-"));
+        localStorage.setItem("radyab-state", JSON.stringify({ listings: customListings, favorites: [...favorites] }));
+        return true;
+      } catch {
+        showToast("ذخیره در مرورگر ممکن نشد؛ تغییرات فقط تا زمان بازبودن این صفحه باقی می‌مانند.", true);
+        return false;
+      }
+    }
+
+    function formatPrice(price) {
+      if (price >= 1000000000) {
+        const billions = price / 1000000000;
+        return `${faNumber.format(Number(billions.toFixed(1)))} میلیارد`;
+      }
+      if (price >= 1000000) {
+        const millions = price / 1000000;
+        return `${faNumber.format(Number(millions.toFixed(1)))} میلیون`;
+      }
+      return faNumber.format(price);
+    }
+
+    function priceLabel(item) {
+      if (item.deal === "rent") {
+        const deposit = item.deposit ? `ودیعه ${formatPrice(item.deposit)} تومان` : "بدون ودیعه";
+        return `<div class="price-label">${deposit}</div><div class="price">${formatPrice(item.price)} <small>تومان / ماه</small></div>`;
+      }
+      return `<div class="price-label">قیمت کل</div><div class="price">${formatPrice(item.price)} <small>تومان</small></div>`;
+    }
+
+    function visibleListings() {
+      const query = queryInput.value.trim().toLocaleLowerCase("fa");
+      return listings.filter((item) => {
+        const matchesText = !query || `${item.title} ${item.location} ${item.kind}`.toLocaleLowerCase("fa").includes(query);
+        const matchesDeal = typeInput.value === "all" || item.deal === typeInput.value;
+        const matchesFilter = activeFilter === "all" ||
+          (activeFilter === "favorites" ? favorites.has(item.id) : item.deal === activeFilter);
+        return matchesText && matchesDeal && matchesFilter;
+      }).sort((a, b) => {
+        if (sortInput.value === "price-low") return a.price - b.price;
+        if (sortInput.value === "price-high") return b.price - a.price;
+        return listings.indexOf(a) - listings.indexOf(b);
+      });
+    }
+
+    function renderCard(item) {
+      const isFavorite = favorites.has(item.id);
+      const dealName = item.deal === "rent" ? "اجاره" : "فروش";
+      return `<article class="property-card">
+        <div class="property-art art-${Number(item.art) || 1}" role="img" aria-label="تصویر نمایشی ملک">
+          <span class="art-tag">${dealName}</span>
+          <button class="favorite-button" type="button" data-favorite="${escapeHTML(item.id)}" aria-label="${isFavorite ? "حذف از" : "افزودن به"} نشان‌شده‌ها" aria-pressed="${isFavorite}">
+            <svg viewBox="0 0 24 24" fill="${isFavorite ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>${escapeHTML(item.kind)}</span><span>${faNumber.format(item.area)} متر</span></div>
+          <h3>${escapeHTML(item.title)}</h3>
+          <div class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>${escapeHTML(item.location)}</div>
+          <div class="property-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20V8l9-5 9 5v12M8 20v-6h8v6"/></svg>${faNumber.format(item.rooms)} اتاق</span>
+            <span>${faNumber.format(item.area)} متر مربع</span>
+          </div>
+          <div class="price-row">${priceLabel(item)}<button class="details-button" type="button" data-details="${escapeHTML(item.id)}">جزئیات</button></div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const filtered = visibleListings();
+      const sales = listings.filter((item) => item.deal === "sale").length;
+      const rents = listings.filter((item) => item.deal === "rent").length;
+      document.querySelector("#total-count").textContent = faNumber.format(listings.length);
+      document.querySelector("#sale-count").textContent = faNumber.format(sales);
+      document.querySelector("#rent-count").textContent = faNumber.format(rents);
+      document.querySelector("#results-caption").textContent = `${faNumber.format(filtered.length)} آگهی متناسب با جست‌وجوی شما`;
+      grid.innerHTML = filtered.length
+        ? filtered.map(renderCard).join("")
+        : `<div class="empty-state"><strong>آگهی‌ای پیدا نشد</strong>عبارت جست‌وجو یا فیلترها را تغییر بده و دوباره امتحان کن.</div>`;
+    }
+
+    function openDetails(id) {
+      const item = listings.find((listing) => listing.id === id);
+      if (!item) return;
+      const favoriteButton = `<button class="button button-quiet" type="button" data-detail-favorite="${escapeHTML(item.id)}">${favorites.has(item.id) ? "حذف از نشان‌شده‌ها" : "نشان‌کردن آگهی"}</button>`;
+      document.querySelector("#details-content").innerHTML = `
+        <div class="dialog-heading"><h2 id="details-title">${escapeHTML(item.title)}</h2><button class="close-button" type="button" data-close-details aria-label="بستن">×</button></div>
+        <div class="property-art art-${Number(item.art) || 1}" role="img" aria-label="تصویر نمایشی ملک" style="border-radius:13px"></div>
+        <p class="detail-info">${escapeHTML(item.kind)} · ${escapeHTML(item.location)} · ${faNumber.format(item.area)} متر مربع · ${faNumber.format(item.rooms)} اتاق</p>
+        <div class="detail-price">${priceLabel(item)}</div>
+        <p class="detail-info">این آگهی نمونه است و برای نمایش امکانات صفحه استفاده می‌شود.</p>
+        <div class="dialog-actions">${favoriteButton}<button class="button button-quiet" type="button" data-close-details>بستن</button></div>`;
+      detailsDialog.showModal();
+    }
+
+    document.querySelector("#search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      render();
+      document.querySelector("#listings").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    queryInput.addEventListener("input", render);
+    typeInput.addEventListener("change", render);
+    sortInput.addEventListener("change", render);
+
+    document.querySelectorAll("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
+        render();
+      });
+    });
+
+    grid.addEventListener("click", (event) => {
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (favoriteButton) {
+        const id = favoriteButton.dataset.favorite;
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        saveState();
+        render();
+        return;
+      }
+      const detailsButton = event.target.closest("[data-details]");
+      if (detailsButton) openDetails(detailsButton.dataset.details);
+    });
+
+    detailsDialog.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-details]")) detailsDialog.close();
+      const saveButton = event.target.closest("[data-detail-favorite]");
+      if (saveButton) {
+        const id = saveButton.dataset.detailFavorite;
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        saveState();
+        render();
+        openDetails(id);
+      }
+    });
+
+    document.querySelectorAll("[data-open-add]").forEach((button) => button.addEventListener("click", () => addDialog.showModal()));
+    document.querySelectorAll("[data-close-add]").forEach((button) => button.addEventListener("click", () => addDialog.close()));
+
+    document.querySelector("#add-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const price = Number(formData.get("price"));
+      const area = Number(formData.get("area"));
+      const rooms = Number(formData.get("rooms"));
+      const deposit = Number(formData.get("deposit")) || 0;
+      if (!Number.isSafeInteger(price) || price < 1 || !Number.isSafeInteger(area) || area < 1 || !Number.isSafeInteger(rooms) || rooms < 0 || !Number.isSafeInteger(deposit) || deposit < 0) {
+        showToast("لطفاً قیمت، متراژ، اتاق و ودیعه را با عدد معتبر وارد کنید.", true);
+        return;
+      }
+      const listing = {
+        id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        title: String(formData.get("title")).trim(),
+        location: String(formData.get("location")).trim(),
+        kind: String(formData.get("kind")),
+        deal: String(formData.get("deal")),
+        price, area, rooms, deposit, art: (listings.length % 6) + 1
+      };
+      if (!listing.title || !listing.location) {
+        showToast("عنوان آگهی و شهر/محله را وارد کنید.", true);
+        return;
+      }
+      listings.unshift(listing);
+      const saved = saveState();
+      activeFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.filter === "all")));
+      queryInput.value = "";
+      typeInput.value = "all";
+      render();
+      addDialog.close();
+      event.currentTarget.reset();
+      if (saved) showToast("آگهی به فهرست اضافه شد.");
+      document.querySelector("#listings").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
